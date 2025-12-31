@@ -1,0 +1,69 @@
+# API Contracts: Todo App
+
+## Todo Service Interface
+
+### add_task(title: str, description: str = "") -> Task
+**Purpose**: Add a new task to the in-memory store
+**Parameters**:
+- title (str): Required task title, must not be empty
+- description (str): Optional task description
+**Returns**: Task object with assigned ID
+**Validation**: Title must not be empty or None
+**Error Cases**: ValueError if title is empty
+
+### get_all_tasks() -> List[Task]
+**Purpose**: Retrieve all tasks from the in-memory store
+**Parameters**: None
+**Returns**: List of all Task objects in the system
+**Error Cases**: None
+
+### get_task_by_id(task_id: int) -> Task
+**Purpose**: Retrieve a specific task by its ID
+**Parameters**:
+- task_id (int): Unique identifier of the task
+**Returns**: Task object if found
+**Error Cases**: ValueError if task_id does not exist
+
+### update_task(task_id: int, title: str = None, description: str = None) -> Task
+**Purpose**: Update an existing task's title or description
+**Parameters**:
+- task_id (int): Unique identifier of the task to update
+- title (str): Optional new title
+- description (str): Optional new description
+**Returns**: Updated Task object
+**Error Cases**: ValueError if task_id does not exist
+
+### delete_task(task_id: int) -> bool
+**Purpose**: Remove a task from the in-memory store
+**Parameters**:
+- task_id (int): Unique identifier of the task to delete
+**Returns**: True if deletion was successful, False otherwise
+**Error Cases**: ValueError if task_id does not exist
+
+### toggle_task_completion(task_id: int) -> Task
+**Purpose**: Toggle the completion status of a task
+**Parameters**:
+- task_id (int): Unique identifier of the task to toggle
+**Returns**: Updated Task object with toggled completion status
+**Error Cases**: ValueError if task_id does not exist
+
+## Console Interface Contract
+
+### display_menu() -> None
+**Purpose**: Show the main menu with numbered options
+**Parameters**: None
+**Returns**: None
+**Behavior**: Print menu options to console
+
+### get_user_choice() -> int
+**Purpose**: Get the user's menu selection
+**Parameters**: None
+**Returns**: Integer representing the user's choice
+**Error Cases**: Handle invalid input gracefully
+
+### handle_user_input(choice: int) -> None
+**Purpose**: Process the user's menu selection
+**Parameters**:
+- choice (int): User's menu selection
+**Returns**: None
+**Error Cases**: Handle invalid choices gracefully
